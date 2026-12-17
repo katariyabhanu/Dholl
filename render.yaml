@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: dholl
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: YOUTUBE_API_KEY
+        sync: false
